@@ -1,17 +1,43 @@
-import { Geist, Geist_Mono, Outfit, Oxanium } from "next/font/google"
+import type { Metadata, Viewport } from "next"
+import { Fraunces, Inter } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/utils"
+import { site } from "@/lib/data/site"
 
-const oxaniumHeading = Oxanium({subsets:['latin'],variable:'--font-heading'});
-
-const outfit = Outfit({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+const heading = Fraunces({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-heading",
+  display: "swap",
 })
+
+const sans = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+})
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://caihuahou.com"),
+  title: {
+    default: `${site.name} — ${site.title}`,
+    template: `%s — ${site.name}`,
+  },
+  description: site.tagline,
+  openGraph: {
+    title: `${site.name} — ${site.title}`,
+    description: site.tagline,
+    type: "website",
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#1c1917" },
+  ],
+}
 
 export default function RootLayout({
   children,
@@ -22,7 +48,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", outfit.variable, oxaniumHeading.variable)}
+      className={cn("antialiased", heading.variable, sans.variable, "font-sans")}
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
