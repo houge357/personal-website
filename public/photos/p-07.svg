@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200" role="img" aria-label="Placeholder">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d6d3d1"/>
+      <stop offset="1" stop-color="#a8a29e"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#g)"/>
+  <g fill="none" stroke="#f5f5f4" stroke-opacity="0.6">
+    <circle cx="450" cy="560" r="90" stroke-width="2"/>
+    <path d="M 320 560 L 580 560" stroke-width="2"/>
+  </g>
+  <text x="50%" y="680" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" letter-spacing="4" fill="#57534e">Documentary — placeholder</text>
+</svg>
